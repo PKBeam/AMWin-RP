@@ -81,5 +81,17 @@
     <Setting Name="DiscordClientPreference" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">0</Value>
     </Setting>
+    <!-- Which media player the Discord Rich Presence is driven from: 0 = Apple Music (default), 1 = Spotify, 2 = automatic selection -->
+    <Setting Name="MediaSource" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <!-- Optional Discord application ID used when Spotify is the active source. When set, the app connects with this ID so Discord shows "Listening to Spotify". Leave empty to reuse the Apple Music app ID. -->
+    <Setting Name="SpotifyDiscordAppId" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <!-- When enabled, hides the album name from the Discord Rich Presence display for both Apple Music and Spotify. The album artwork is still shown. -->
+    <Setting Name="HideAlbumName" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

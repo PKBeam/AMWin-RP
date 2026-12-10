@@ -22,9 +22,28 @@ namespace AMWin_RichPresence {
         private TaskbarIcon? taskbarIcon;
         private AppleMusicClientScraper amScraper;
         private AppleMusicDiscordClient discordClient;
+        private AppleMusicDiscordClient spotifyDiscordClient;
         private AppleMusicLastFmScrobbler lastFmScrobblerClient;
         private AppleMusicListenBrainzScrobbler listenBrainzScrobblerClient;
+        private SpotifyClientScraper? spotifyScraper;
         private Logger? logger;
+
+        // which player is currently playing, used by the Automatic source mode
+        private volatile bool appleMusicPlaying = false;
+        private volatile bool spotifyPlaying = false;
+
+        /// <summary>
+        /// Whether the given player may currently publish the Discord Rich
+        /// Presence, according to the selected music source. In Automatic
+        /// mode Spotify takes priority while it is playing.
+        /// </summary>
+        internal bool ShouldPublishPresence(MediaInfoSource source) {
+            var mode = (MediaSourceKind)AMWin_RichPresence.Properties.Settings.Default.MediaSource;
+            return mode switch {
+                MediaSourceKind.Spotify => source == MediaInfoSource.Spotify,
+                _ => source == MediaInfoSource.AppleMusic
+            };
+        }
 
         internal static string NormalizeLanguageCode(string? languageCode) {
             return languageCode?.Trim().ToLowerInvariant() switch {
@@ -117,6 +136,9 @@ namespace AMWin_RichPresence {
             var classicalComposerAsArtist = AMWin_RichPresence.Properties.Settings.Default.ClassicalComposerAsArtist;
             var preferredDiscordClient = (DiscordClientType)AMWin_RichPresence.Properties.Settings.Default.DiscordClientPreference;
             discordClient = new(Constants.DiscordClientID, enabled: false, statusDisplayOptions: statusDisplayOptions, logger: logger, preferredClient: preferredDiscordClient);
+            // Dedicated client for Spotify — connects with the Spotify-named application
+            // so Discord shows "Listening to Spotify" instead of "Listening to AMWin-RichPresence"
+            spotifyDiscordClient = new(Constants.DiscordSpotifyClientID, enabled: false, statusDisplayOptions: statusDisplayOptions, logger: logger, preferredClient: preferredDiscordClient);
 
             // start Last.FM scrobbler
             var amRegion = AMWin_RichPresence.Properties.Settings.Default.AppleMusicRegion;
@@ -135,18 +157,24 @@ namespace AMWin_RichPresence {
             // start Apple Music scraper
             amScraper = new(lastFMApiKey, Constants.RefreshPeriod, classicalComposerAsArtist, AMWin_RichPresence.Properties.Settings.Default.AppleMusicRegion, (newInfo) => {
 
+                appleMusicPlaying = newInfo != null && !newInfo.IsPaused;
+
                 // don't update scraper if Apple Music is paused or not open
                 if (newInfo != null && (AMWin_RichPresence.Properties.Settings.Default.ShowRPWhenMusicPaused || !newInfo.IsPaused)) {
 
-                    // Discord RP update
-                    if (AMWin_RichPresence.Properties.Settings.Default.EnableDiscordRP) {
-                        discordClient.Enable();
-                        discordClient.SetPresence(newInfo,
-                            AMWin_RichPresence.Properties.Settings.Default.ShowAppleMusicIcon,
-                            AMWin_RichPresence.Properties.Settings.Default.EnableRPCoverImages,
-                            AMWin_RichPresence.Properties.Settings.Default.ShowAlbumTitle);
-                    } else {
-                        discordClient.Disable();
+                    // Discord RP update: in Spotify/Automatic source mode the
+                    // Rich Presence is driven by the Spotify session instead
+                    if (ShouldPublishPresence(MediaInfoSource.AppleMusic)) {
+                        if (AMWin_RichPresence.Properties.Settings.Default.EnableDiscordRP) {
+                            spotifyDiscordClient.Disable();
+                            discordClient.Enable();
+                            discordClient.SetPresence(newInfo,
+                                AMWin_RichPresence.Properties.Settings.Default.ShowAppleMusicIcon,
+                                AMWin_RichPresence.Properties.Settings.Default.EnableRPCoverImages,
+                                AMWin_RichPresence.Properties.Settings.Default.ShowAlbumTitle && !AMWin_RichPresence.Properties.Settings.Default.HideAlbumName);
+                        } else {
+                            discordClient.Disable();
+                        }
                     }
 
                     // Last.FM scrobble update
@@ -159,7 +187,39 @@ namespace AMWin_RichPresence {
                         listenBrainzScrobblerClient.Scrobbleit(newInfo);
                     }
                 } else {
-                    discordClient.Disable();
+                    // only clear the presence when no other source owns it
+                    if (ShouldPublishPresence(MediaInfoSource.AppleMusic) && !spotifyPlaying) {
+                        discordClient.Disable();
+                    }
+                }
+            }, logger);
+
+            // start the Spotify session watcher. It is opt-in: the scraper
+            // only reads the Windows media sessions when the selected music
+            // source is Spotify or Automatic, and it never touches the
+            // Last.FM/ListenBrainz scrobblers (Spotify has its own
+            // integrations there)
+            spotifyScraper = new(Constants.RefreshPeriod, (newInfo) => {
+
+                spotifyPlaying = newInfo != null && !newInfo.IsPaused;
+
+                if (ShouldPublishPresence(MediaInfoSource.Spotify)) {
+                    if (newInfo != null && (AMWin_RichPresence.Properties.Settings.Default.ShowRPWhenMusicPaused || !newInfo.IsPaused)) {
+                        if (AMWin_RichPresence.Properties.Settings.Default.EnableDiscordRP) {
+                            // use the dedicated Spotify client so Discord shows "Listening to Spotify"
+                            discordClient.Disable();
+                            spotifyDiscordClient.Enable();
+                            spotifyDiscordClient.SetPresence(newInfo,
+                                false,
+                                AMWin_RichPresence.Properties.Settings.Default.EnableRPCoverImages,
+                                AMWin_RichPresence.Properties.Settings.Default.ShowAlbumTitle && !AMWin_RichPresence.Properties.Settings.Default.HideAlbumName);
+                        } else {
+                            spotifyDiscordClient.Disable();
+                        }
+                    } else if (!appleMusicPlaying) {
+                        // only clear the presence when no other source owns it
+                        spotifyDiscordClient.Disable();
+                    }
                 }
             }, logger);
         }
@@ -179,15 +239,34 @@ namespace AMWin_RichPresence {
         private void Application_Exit(object sender, ExitEventArgs e) {
             taskbarIcon?.Dispose();
             discordClient.Disable();
+            spotifyDiscordClient.Disable();
             logger?.Log("Application finished");
         }
 
         internal void UpdateRPStatusDisplay(AppleMusicDiscordClient.RPStatusDisplayOptions newVal) {
             discordClient.statusDisplayOptions = newVal;
+            spotifyDiscordClient.statusDisplayOptions = newVal;
         }
 
         internal void UpdateDiscordClientPreference(DiscordClientType newClient) {
             discordClient.SetPreferredClient(newClient);
+            spotifyDiscordClient.SetPreferredClient(newClient);
+        }
+
+        /// <summary>
+        /// Called when the user changes the music source in the settings.
+        /// Clears the presence of whichever client is no longer active so
+        /// the stale status disappears from Discord immediately.
+        /// </summary>
+        internal void UpdateMediaSource() {
+            var mode = (MediaSourceKind)AMWin_RichPresence.Properties.Settings.Default.MediaSource;
+            if (mode == MediaSourceKind.AppleMusic) {
+                spotifyDiscordClient.Disable();
+            } else if (mode == MediaSourceKind.Spotify) {
+                discordClient.Disable();
+            }
+            // in Auto mode both clients may legitimately be active, so we
+            // let the next scraper tick sort out which one publishes
         }
 
         internal async Task<bool> UpdateLastfmCreds() {

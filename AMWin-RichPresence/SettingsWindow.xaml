@@ -154,6 +154,16 @@
                                     Click="CheckBox_ShowAlbumTitle_Click" 
                                     Content="{x:Static properties:Localisation.Settings_Discord_ShowAlbumTitle}"/>
 
+                                <CheckBox 
+                                    x:Name="CheckBox_HideAlbumName" 
+                                    IsEnabled="{Binding IsChecked, ElementName=CheckBox_EnableDiscordRP}" 
+                                    IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=HideAlbumName, Mode=TwoWay}" 
+                                    Click="CheckBox_HideAlbumName_Click" 
+                                    Content="{x:Static properties:Localisation.Settings_Discord_HideAlbumName}"/>
+                                <TextBlock 
+                                    Margin="40 0 0 10" FontSize="12"  VerticalAlignment="Center" TextWrapping="Wrap"
+                                    Text="{x:Static properties:Localisation.Settings_Discord_HideAlbumName_Description}"/>
+
                                 <CheckBox
                                     x:Name="CheckBox_ShowRPWhenMusicPaused" 
                                     IsEnabled="{Binding IsChecked, ElementName=CheckBox_EnableDiscordRP}" 
@@ -209,6 +219,25 @@
                                     x:Name="TextBlock_DiscordClientDescription"
                                     Margin="10 5 0 10" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap"
                                     Text="Choose which Discord app receives Rich Presence when you have more than one running."/>
+
+                                <StackPanel Orientation="Horizontal" Margin="10 7 0 2">
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Margin="0 0 10 2"
+                                        Text="{x:Static properties:Localisation.Settings_Discord_MusicSource}"/>
+                                    <ComboBox
+                                        x:Name="ComboBox_MediaSource"
+                                        IsEnabled="{Binding IsChecked, ElementName=CheckBox_EnableDiscordRP}"
+                                        SelectedIndex="{Binding Source={x:Static properties:Settings.Default}, Path=MediaSource, Mode=TwoWay}"
+                                        SelectionChanged="ComboBox_MediaSource_SelectionChanged">
+                                        <!-- The order of these items matters! (check the MediaSourceKind enum in MediaSource.cs) -->
+                                        <ComboBoxItem Content="{x:Static properties:Localisation.Settings_Discord_MusicSource_AppleMusic}"/>
+                                        <ComboBoxItem Content="{x:Static properties:Localisation.Settings_Discord_MusicSource_Spotify}"/>
+                                    </ComboBox>
+                                </StackPanel>
+                                <TextBlock
+                                    Margin="10 5 0 10" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap"
+                                    Text="{x:Static properties:Localisation.Settings_Discord_MusicSource_Description}"/>
 
                                 <!-- Discord RP settings: Lyrics (experimental) -->
                                 <ui:Card Margin="0 15 0 5">

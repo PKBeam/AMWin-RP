@@ -55,6 +55,14 @@ internal class AppleMusicDiscordClient {
         }
     }
 
+    // Spotify tracks use the dedicated Spotify Discord application's asset.
+    // Apple Music tracks use the asset registered in the main application.
+    private string? GetFallbackImageKey(AppleMusicInfo amInfo) {
+        return amInfo.Source == MediaInfoSource.Spotify
+                ? Constants.DiscordSpotifyImageKey
+                : Constants.DiscordAppleMusicImageKey;
+    }
+
     public void SetPresence(AppleMusicInfo amInfo, bool showSmallImage, bool showBigImage, bool showAlbumTitle) {
         if (!enabled) {
             return;
@@ -107,15 +115,16 @@ internal class AppleMusicDiscordClient {
         }
 
         try {
+            var largeImageKey = (showBigImage ? amInfo.CoverArtUrl : null) ?? GetFallbackImageKey(amInfo);
             var rp = new RichPresence() {
                 Details = songName,
                 State = songArtist,
-                Assets = new Assets() {
-                    LargeImageKey = (showBigImage ? amInfo.CoverArtUrl : null) ?? Constants.DiscordAppleMusicImageKey ?? "",
+                Assets = largeImageKey != null ? new Assets() {
+                    LargeImageKey = largeImageKey,
                     LargeImageText = songLyrics ?? (showAlbumTitle ? songAlbum : ""),
-                    SmallImageKey = "",
+                    SmallImageKey = null,
                     SmallImageText = ""
-                },
+                } : null,
                 Type = ActivityType.Listening,
                 StatusDisplay = statusDisplay,
             };
@@ -124,7 +133,9 @@ internal class AppleMusicDiscordClient {
 
             if (amInfo.SongUrl != null) {
                 buttons.Add(new Button() {
-                    Label = Localisation.DiscordButton_ListenOnAppleMusic,
+                    Label = amInfo.Source == MediaInfoSource.Spotify
+                        ? Localisation.DiscordButton_SearchOnSpotify
+                        : Localisation.DiscordButton_ListenOnAppleMusic,
                     Url = amInfo.SongUrl
                 });
             }
@@ -140,10 +151,14 @@ internal class AppleMusicDiscordClient {
                 rp.Buttons = buttons.ToArray();
             }
 
-            if (amInfo.IsPaused) {
-                rp.Assets.SmallImageKey = Constants.DiscordAppleMusicPauseImageKey ?? "";
-            } else if (showSmallImage) {
-                rp.Assets.SmallImageKey = ((!showBigImage || amInfo.CoverArtUrl == null) ? Constants.DiscordAppleMusicPlayImageKey : Constants.DiscordAppleMusicImageKey) ?? "";
+            // the play/pause assets live in the Discord application and are
+            // Apple Music branded, so they are only used for Apple Music tracks
+            if (amInfo.Source == MediaInfoSource.AppleMusic && rp.Assets != null) {
+                if (amInfo.IsPaused) {
+                    rp.Assets.SmallImageKey = Constants.DiscordAppleMusicPauseImageKey ?? "";
+                } else if (showSmallImage) {
+                    rp.Assets.SmallImageKey = ((!showBigImage || amInfo.CoverArtUrl == null) ? Constants.DiscordAppleMusicPlayImageKey : Constants.DiscordAppleMusicImageKey) ?? "";
+                }
             }
 
             // add timestamps, if they're there

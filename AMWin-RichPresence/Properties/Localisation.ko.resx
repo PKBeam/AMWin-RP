@@ -132,6 +132,18 @@
   <data name="Settings_Discord_SectionTitle" xml:space="preserve">
     <value>Discord Rich Presence</value>
   </data>
+  <data name="Settings_Discord_MusicSource" xml:space="preserve">
+    <value>음악 소스</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_Description" xml:space="preserve">
+    <value>Discord 상태를 제어할 플레이어를 선택하세요. Spotify를 선택하면 Spotify 데스크톱 앱이 실행 중이어야 합니다.</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_AppleMusic" xml:space="preserve">
+    <value>Apple Music</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_Spotify" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
   <data name="Settings_Discord_EnableRP" xml:space="preserve">
     <value>Discord Rich Presence 사용</value>
   </data>
@@ -140,6 +152,12 @@
   </data>
   <data name="Settings_Discord_ShowAlbumTitle" xml:space="preserve">
     <value>[TRANSLATE]</value>
+  </data>
+  <data name="Settings_Discord_HideAlbumName" xml:space="preserve">
+    <value>앨범 이름 숨기기</value>
+  </data>
+  <data name="Settings_Discord_HideAlbumName_Description" xml:space="preserve">
+    <value>Discord 리치 프레즌스 화면에서 앨범 이름을 숨깁니다. 앨범 아트워크는 계속 표시됩니다.</value>
   </data>
   <data name="Settings_Discord_ShowWhenPaused" xml:space="preserve">
     <value>음악이 일시정지되어도 표시</value>
@@ -157,7 +175,7 @@
     <value>곡 이름</value>
   </data>
   <data name="Settings_Discord_UserStatusDisplay_AppleMusic" xml:space="preserve">
-    <value>Apple Music</value>
+    <value>음악 앱</value>
   </data>
   <data name="Settings_Discord_Lyrics_SectionTitle" xml:space="preserve">
     <value>동기화 가사 (실험 기능)</value>

@@ -182,6 +182,10 @@ namespace AMWin_RichPresence {
             SaveSettings();
         }
 
+        private void CheckBox_HideAlbumName_Click(object sender, RoutedEventArgs e) {
+            SaveSettings();
+        }
+
         private void ComboBox_RPDisplayChoice_SelectionChanged(object sender, SelectionChangedEventArgs e) {
             var newOption = AppleMusicDiscordClient.StatusDisplayOptionFromIndex(ComboBox_RPDisplayChoice.SelectedIndex);
             ((App)Application.Current).UpdateRPStatusDisplay(newOption);
@@ -196,6 +200,16 @@ namespace AMWin_RichPresence {
             Properties.Settings.Default.DiscordClientPreference = selectedIndex;
             SaveSettings();
             ((App)Application.Current).UpdateDiscordClientPreference((DiscordClientType)selectedIndex);
+        }
+
+        private void ComboBox_MediaSource_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            if (ComboBox_MediaSource.SelectedIndex < 0) {
+                return;
+            }
+            Properties.Settings.Default.MediaSource = ComboBox_MediaSource.SelectedIndex;
+            SaveSettings();
+            ((App)Application.Current).UpdateMediaSource();
+            ((App)Application.Current).UpdateMediaSource();
         }
 
         private void CheckBox_EnableSyncLyrics_Click(object sender, RoutedEventArgs e) {
