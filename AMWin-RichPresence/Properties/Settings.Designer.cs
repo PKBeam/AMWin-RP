@@ -334,5 +334,29 @@ namespace AMWin_RichPresence.Properties {
                 this["DiscordClientPreference"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int MediaSource {
+            get {
+                return ((int)(this["MediaSource"]));
+            }
+            set {
+                this["MediaSource"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool HideAlbumName {
+            get {
+                return ((bool)(this["HideAlbumName"]));
+            }
+            set {
+                this["HideAlbumName"] = value;
+            }
+        }
     }
 }

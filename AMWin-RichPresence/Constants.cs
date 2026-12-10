@@ -30,7 +30,12 @@ namespace AMWin_RichPresence {
         public static int    NumFailedSearchesBeforeAbandon = 5; // attempts
         public static string ApplicationStylisedName        = "AMWin-RichPresence";
         public static string DiscordClientID                = "1066220978406953012";
-        public static string DiscordAppleMusicImageKey      = "applemusic1024x";
+        // Dedicated Discord application for Spotify Rich Presence.
+        // Created with the name "Spotify" so Discord shows "Listening to Spotify".
+        // Asset "spotify" is a Spotify logo uploaded to this application's Rich Presence assets.
+        public static string DiscordSpotifyClientID        = "1580472642643689534";
+        public static string DiscordSpotifyImageKey        = "spotify";
+        public static string DiscordAppleMusicImageKey     = "applemusic1024x";
         public static string DiscordAppleMusicPlayImageKey  = "applemusicplay1024x";
         public static string DiscordAppleMusicPauseImageKey = "applemusicpause1024x";
         public static string LastFMCredentialTargetName     = "Last FM Password";

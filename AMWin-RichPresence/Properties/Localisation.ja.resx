@@ -132,6 +132,18 @@
   <data name="Settings_Discord_SectionTitle" xml:space="preserve">
     <value>Discord リッチプレゼンス</value>
   </data>
+  <data name="Settings_Discord_MusicSource" xml:space="preserve">
+    <value>音楽ソース</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_Description" xml:space="preserve">
+    <value>Discord ステータスを管理するプレイヤーを選択します。Spotify を選択した場合は Spotify デスクトップアプリが実行されている必要があります。</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_AppleMusic" xml:space="preserve">
+    <value>Apple Music</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_Spotify" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
   <data name="Settings_Discord_EnableRP" xml:space="preserve">
     <value>Discord リッチプレゼンスを有効化</value>
   </data>
@@ -157,7 +169,7 @@
     <value>曲名</value>
   </data>
   <data name="Settings_Discord_UserStatusDisplay_AppleMusic" xml:space="preserve">
-    <value>Apple Music</value>
+    <value>音楽アプリ</value>
   </data>
   <data name="Settings_Discord_Lyrics_SectionTitle" xml:space="preserve">
     <value>同期歌詞（実験機能）</value>
@@ -290,6 +302,12 @@
   </data>
   <data name="Settings_Discord_ShowAlbumTitle_Description" xml:space="preserve">
     <value>リッチプレゼンス表示で、曲とアーティストの下にアルバムタイトルを表示します。</value>
+  </data>
+  <data name="Settings_Discord_HideAlbumName" xml:space="preserve">
+    <value>アルバム名を非表示</value>
+  </data>
+  <data name="Settings_Discord_HideAlbumName_Description" xml:space="preserve">
+    <value>Discord リッチプレゼンス表示でアルバム名を非表示にします。アルバムアートワークは引き続き表示されます。</value>
   </data>
   <data name="Settings_Discord_Lyrics_ShowDuringBreak_Description" xml:space="preserve">
     <value>音楽の区切りでも、直前の歌詞を表示し続けます。</value>

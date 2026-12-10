@@ -29,6 +29,8 @@ namespace AMWin_RichPresence {
         public int? CurrentTime = null;
         public List<LyricLine>? SyncedLyrics = null;
         public bool LyricsSearched = false;
+        /// <summary>The player this track was reported by. Defaults to Apple Music.</summary>
+        public MediaInfoSource Source = MediaInfoSource.AppleMusic;
 
         public AppleMusicInfo(string songName, string songSubTitle, string songAlbum, string songArtist) {
             this.SongName = Sanitize(songName);

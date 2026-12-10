@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -132,6 +132,18 @@
   <data name="Settings_Discord_SectionTitle" xml:space="preserve">
     <value>Discord Rich Presence</value>
   </data>
+  <data name="Settings_Discord_MusicSource" xml:space="preserve">
+    <value>Musikquelle</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_Description" xml:space="preserve">
+    <value>Wähle aus, welcher Player deinen Discord-Status steuert. Die Spotify-Desktop-App muss ausgeführt werden, wenn Spotify ausgewählt ist.</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_AppleMusic" xml:space="preserve">
+    <value>Apple Music</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_Spotify" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
   <data name="Settings_Discord_EnableRP" xml:space="preserve">
     <value>Discord Rich Presence aktivieren</value>
   </data>
@@ -157,7 +169,7 @@
     <value>Songname</value>
   </data>
   <data name="Settings_Discord_UserStatusDisplay_AppleMusic" xml:space="preserve">
-    <value>Apple Music</value>
+    <value>Musik-App</value>
   </data>
   <data name="Settings_Discord_Lyrics_SectionTitle" xml:space="preserve">
     <value>Synchronisierte Lyrics</value>
@@ -290,6 +302,12 @@
   </data>
   <data name="Settings_Discord_ShowAlbumTitle_Description" xml:space="preserve">
     <value>Zeigt den Albumtitel unter dem Song und Künstler in der Rich Presence-Anzeige an.</value>
+  </data>
+  <data name="Settings_Discord_HideAlbumName" xml:space="preserve">
+    <value>Albumname ausblenden</value>
+  </data>
+  <data name="Settings_Discord_HideAlbumName_Description" xml:space="preserve">
+    <value>Verbirgt den Albumnamen in der Discord Rich Presence-Anzeige. Das Albumcover wird weiterhin angezeigt.</value>
   </data>
   <data name="Settings_Discord_Lyrics_ShowDuringBreak_Description" xml:space="preserve">
     <value>Während Pausen in der Musik wird die zuletzt gespielte Songtexte angezeigt.</value>

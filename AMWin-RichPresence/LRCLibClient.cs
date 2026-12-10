@@ -23,10 +23,12 @@ namespace AMWin_RichPresence {
     internal class LRCLibClient {
         private static readonly Regex LrcRegex = new Regex(@"^\[(?<min>\d+):(?<sec>\d+\.\d+)\](?<text>.*)$", RegexOptions.Compiled);
         private Logger? logger;
+        private LrcRedClient lrcRedClient;
         private static string CacheFolder => Path.Combine(Constants.AppDataFolder, "LyricCache");
 
         public LRCLibClient(Logger? logger = null) {
             this.logger = logger;
+            this.lrcRedClient = new LrcRedClient(logger);
             if (!Directory.Exists(CacheFolder)) {
                 Directory.CreateDirectory(CacheFolder);
             }
@@ -48,14 +50,17 @@ namespace AMWin_RichPresence {
             var result = await SearchAndCacheLyrics(title, artist, durationSeconds);
             if (result != null) return result;
 
-            // Fallback: try with only the primary artist if the full list fails
+            // Fallback 1: retry with primary artist only
             string primaryArtist = GetPrimaryArtist(artist);
             if (primaryArtist != artist) {
                 logger?.Log($"[LRCLib] Full artist search failed. Retrying with primary artist: {primaryArtist}");
-                return await SearchAndCacheLyrics(title, primaryArtist, durationSeconds);
+                result = await SearchAndCacheLyrics(title, primaryArtist, durationSeconds);
+                if (result != null) return result;
             }
 
-            return null;
+            // Fallback 2: lrc.red
+            logger?.Log($"[LRCLib] No result — trying lrc.red for: {title} - {artist}");
+            return await lrcRedClient.GetSyncedLyrics(title, artist, durationSeconds);
         }
 
         private async Task<LyricResult?> SearchAndCacheLyrics(string title, string artist, int? durationSeconds) {

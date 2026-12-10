@@ -175,7 +175,7 @@
     <value>Song name</value>
   </data>
   <data name="Settings_Discord_UserStatusDisplay_AppleMusic" xml:space="preserve">
-    <value>Apple Music</value>
+    <value>Music App</value>
   </data>
   <data name="Settings_Discord_Lyrics_SectionTitle" xml:space="preserve">
     <value>Synced Lyrics</value>
@@ -315,6 +315,12 @@
   <data name="Settings_Discord_ShowAlbumTitle_Description" xml:space="preserve">
     <value>Shows the album title below the song and artist in the Rich Presence display.</value>
   </data>
+  <data name="Settings_Discord_HideAlbumName" xml:space="preserve">
+    <value>Hide album name</value>
+  </data>
+  <data name="Settings_Discord_HideAlbumName_Description" xml:space="preserve">
+    <value>Hides the album name from the Discord Rich Presence display. The album artwork will still be shown.</value>
+  </data>
   <data name="Settings_Discord_Lyrics_ShowDuringBreak_Description" xml:space="preserve">
     <value>During breaks in the music, keep showing the last played lyrics.</value>
   </data>
@@ -390,5 +396,36 @@
   </data>
   <data name="Settings_Scrobbling_SectionTitleShort" xml:space="preserve">
     <value>Scrobbling</value>
+  </data>
+  <data name="Settings_Discord_MusicSource" xml:space="preserve">
+    <value>Music source</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_Description" xml:space="preserve">
+    <value>Choose which player drives your Discord status. Requires the Spotify desktop app to be running when Spotify is selected.</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_AppleMusic" xml:space="preserve">
+    <value>Apple Music</value>
+  </data>
+  <data name="Settings_Discord_MusicSource_Spotify" xml:space="preserve">
+    <value>Spotify</value>
+  </data>
+  <data name="DiscordButton_SearchOnSpotify" xml:space="preserve">
+    <value>Search on Spotify</value>
+  </data>  <data name="Settings_Discord_SpotifyAppId" xml:space="preserve">
+    <value>Spotify Discord App ID</value>
+  </data>
+  <data name="Settings_Discord_SpotifyAppId_Description" xml:space="preserve">
+    <value>To show "Listening to Spotify" in Discord, create a new application at the Discord Developer Portal and name it "Spotify". Then paste its Application ID here.</value>
+  </data>
+  <data name="Settings_Discord_SpotifyAppId_Placeholder" xml:space="preserve">
+    <value>Application ID (numbers only)</value>
+  </data>
+  <data name="Settings_Discord_SpotifyAppId_OpenPortal" xml:space="preserve">
+    <value>Open Developer Portal</value>
+  </data>
+  <data name="Settings_Discord_SpotifyAppId_Invalid" xml:space="preserve">
+    <value>Enter a valid Spotify Discord App ID to enable Spotify source</value>
+  </data>  <data name="ActivityName_AppleMusic" xml:space="preserve">
+    <value>Music App</value>
   </data>
 </root>
