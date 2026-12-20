@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Linq;
@@ -65,19 +65,19 @@ internal class AppleMusicDiscordClient {
         var songArtist = amInfo.SongArtist.Length > maxStringLength ? GetTrimmedArtistList(amInfo) : amInfo.SongArtist;
         var songAlbum = TrimString(amInfo.SongAlbum);
 
-        // hack to show 1-character song names
+        // hack to show 1-character song names (zero-width space survives Trim and renders cleanly)
         while (songName.Length < 2) {
-            songName += "\u0000";
+            songName += "\u200B";
         }
         //
         // hack to show 1-character album names
         while (songAlbum.Length < 2) {
-            songAlbum += "\u0000";
+            songAlbum += "\u200B";
         }
 
         // hack to show 1-character artist names
         while (songArtist.Length < 2) {
-            songArtist += "\u0000";
+            songArtist += "\u200B";
         }
 
         // pick the subtitle format to show
