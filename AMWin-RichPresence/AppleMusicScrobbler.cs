@@ -1,4 +1,4 @@
-﻿using IF.Lastfm.Core.Api;
+using IF.Lastfm.Core.Api;
 using IF.Lastfm.Core.Objects;
 using IF.Lastfm.Core.Scrobblers;
 using MetaBrainz.ListenBrainz;
@@ -49,7 +49,7 @@ namespace AMWin_RichPresence {
         protected string? lastSongID;
         protected bool hasScrobbled;
         protected bool nowPlayingSent;
-        protected double lastSongProgress;
+        protected double maxSongProgress;
         protected Logger? logger;
         protected string serviceName;
         protected string region;
@@ -74,7 +74,7 @@ namespace AMWin_RichPresence {
                 double currentTime = info.CurrentTime.Value;
                 double songDuration = info.SongDuration.Value;
                 double repeatThreshold = 1.5 * Constants.RefreshPeriod;
-                return currentTime <= repeatThreshold && lastSongProgress >= (songDuration - repeatThreshold);
+                return currentTime <= repeatThreshold && maxSongProgress >= (songDuration - repeatThreshold);
             }
 
             return false;
@@ -110,6 +110,7 @@ namespace AMWin_RichPresence {
                     scrobbleInProgress = false;
                     hasScrobbled = false;
                     nowPlayingSent = false;
+                    maxSongProgress = 0;
                     logger?.Log($"[{serviceName} scrobbler] New Song: {lastSongID}");
                 } else {
                     elapsedSeconds += Constants.RefreshPeriod;
@@ -117,6 +118,7 @@ namespace AMWin_RichPresence {
                     if (hasScrobbled && IsRepeating(info)) {
                         hasScrobbled = false;
                         elapsedSeconds = 0;
+                        maxSongProgress = 0;
                         logger?.Log($"[{serviceName} scrobbler] Repeating Song: {lastSongID}");
                     }
 
@@ -132,7 +134,11 @@ namespace AMWin_RichPresence {
                         }
                     }
 
-                    lastSongProgress = info.CurrentTime ?? 0.0;
+                    // keep the highest progress seen for this play: a null current time or a
+                    // delayed poll must not make IsRepeating miss the wrap back to the start
+                    if (info.CurrentTime.HasValue && info.CurrentTime.Value > maxSongProgress) {
+                        maxSongProgress = info.CurrentTime.Value;
+                    }
                 }
 
                 if (!nowPlayingSent) {
