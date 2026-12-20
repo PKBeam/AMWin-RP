@@ -1,4 +1,4 @@
-﻿using FlaUI.Core.AutomationElements;
+using FlaUI.Core.AutomationElements;
 using FlaUI.UIA3;
 using System;
 using System.Collections.Generic;
@@ -473,12 +473,14 @@ namespace AMWin_RichPresence {
             string? songPerformer = null;
 
             // some classical songs add "By " before the composer's name
-            var songComposerPerformer = ComposerPerformerRegex.Matches(songAlbumArtist);
-            if (songComposerPerformer.Count > 0) {
-                var songComposer = songAlbumArtist.Split(" \u2014 ")[0].Remove(0, 3);
-                songPerformer = songAlbumArtist.Split(" \u2014 ")[1];
+            var songParts = songAlbumArtist.Split(" \u2014 ");
+            // the composer form only exists with three parts (composer \u2014 performer \u2014 album),
+            // so artists literally named "By ..." with a regular two-part string must not enter it
+            if (ComposerPerformerRegex.Matches(songAlbumArtist).Count > 0 && songParts.Length >= 3) {
+                var songComposer = songParts[0].Remove(0, 3);
+                songPerformer = songParts[1];
                 songArtist = composerAsArtist ? songComposer : songPerformer;
-                songAlbum = songAlbumArtist.Split(" \u2014 ")[2];
+                songAlbum = songParts[2];
             } else {
                 // U+2014 is the emdash used by the Apple Music app, not the standard "-" character on the keyboard!
                 var songSplit = songAlbumArtist.Split(" \u2014 ");
