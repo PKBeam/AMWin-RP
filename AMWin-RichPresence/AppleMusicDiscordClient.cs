@@ -4,6 +4,7 @@ using System.Text;
 using System.Linq;
 using AMWin_RichPresence;
 using DiscordRPC;
+using DiscordRPC.Message;
 using Localisation = AMWin_RichPresence.Properties.Localisation;
 
 internal class AppleMusicDiscordClient {
@@ -202,6 +203,14 @@ internal class AppleMusicDiscordClient {
             }
         }
         client = new DiscordRpcClient(discordClientID, pipe: pipe, logger: logger);
+        client.OnRpcMessage += (_, message) => {
+            // Discord can omit an image key in its reply. DiscordRPC 1.6.1.70
+            // dereferences both keys when merging the reply's assets.
+            if (message is PresenceMessage { Presence: { Assets: { } assets } presence }
+                && (assets.LargeImageKey is null || assets.SmallImageKey is null)) {
+                presence.Assets = null;
+            }
+        };
         client.OnReady += (_, _) => isConnected = true;
         client.OnConnectionFailed += (_, _) => isConnected = false;
         client.OnClose += (_, _) => isConnected = false;
